@@ -30,7 +30,7 @@ Start now by:
 ---
 
 ## Living Progress & Decisions
-- **Current Milestone:** Milestone 2 — Data Generator & Leakage-Free Split (in progress)
+- **Current Milestone:** Milestone 2 — Data Generator & Leakage-Free Split (Step 2.4a `scripts/prompts.py` complete; next: Step 2.4b `scripts/generate_data.py`)
 - **Completed Milestones:**
   - [x] **Milestone 1 — Setup & Repo Hygiene (2026-12-27):**
     - Hardware: Apple Silicon, 16.0 GB unified memory; `mlx==0.33.0` on `Device(gpu, 0)`; `mlx-lm==0.32.2` via `uv`.
@@ -43,5 +43,14 @@ Start now by:
     1. `mlx-community/Qwen2.5-1.5B-Instruct-4bit` (~1.00 GB peak RAM; clean stop token & JSON)
     2. `mlx-community/gemma-3-1b-it-4bit` (~0.82 GB peak RAM; **smoke-test catch:** `eos_token_ids={1}` misses `<end_of_turn>` id `106`, causing runaway generation after turn end + markdown code fences)
   - **Task scope:** Keep v1 as-is (messy date/time + `anchor_datetime` → strict ISO-8601 JSON). Twists saved for v2.
+  - **v1 Output & Disambiguation Contract (Step 2.1):**
+    - Output schema: `{"iso_datetime": "YYYY-MM-DDTHH:MM"}` — raw single-line JSON only, no markdown fences, no prose.
+    - `"next <weekday>"`: Following Mon–Sun ISO calendar week (Option B).
+    - `"midnight"`: Included (Option A) — explicitly defined in system prompt as `00:00` at the start of the named date.
+    - Expression categories (v1): `relative_offset`, `relative_day_colloquial_time`, `next_weekday`, `this_weekday`, `noisy_wrapper`.
+    - User prompt anchor format: include anchor weekday name, e.g. `2027-08-19T14:30 (Thursday)` (so 1B–1.5B models don't have to guess calendar weekdays on unseen years).
+    - Split strategy (Step 2.3): Disjoint anchor windows (`train`: 2024–2025, `valid`: Jan–Jun 2026, `test`: Jul 2026–2027) + held-out surface/wrapper templates reserved strictly for `test`.
+    - No clock time mentioned: preserve `anchor_datetime`'s exact `HH:MM`.
+    - AM/PM: always include an explicit time-of-day cue (`am/pm/morning/afternoon/evening/night`).
   - **Directory layout:** `scripts/` (`smoke_test.py`, `prompts.py`, `generate_data.py`, `eval.py`), `configs/` (YAML LoRA configs per model), `data/`, `evals/`, `adapters/` (gitignored).
   - **Dataset format (`mlx-lm` `ChatDataset`):** `{"messages": [system, user, assistant], "meta": {...}}` so the exact same JSONL files work for both Qwen and Gemma via each model's chat template and `--mask-prompt`.

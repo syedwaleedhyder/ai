@@ -218,3 +218,12 @@ __marimo__/
 
 # Debug logs
 logs/
+
+# ML / Post-training / MLX artifacts
+adapters/
+checkpoints/
+*.safetensors
+*.npz
+*.gguf
+.hf_cache/
+hf_cache/

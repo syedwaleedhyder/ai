@@ -42,12 +42,16 @@ uv run python scripts/smoke_test.py
 
 # 2. Generate deterministic leakage-free dataset (200 train / 30 valid / 50 test)
 uv run python scripts/generate_data.py
+
+# 3. Run zero-shot baseline evals on held-out test set (50 rows, greedy temp=0.0)
+uv run python scripts/eval.py --model mlx-community/Qwen2.5-1.5B-Instruct-4bit --out evals/qwen2.5_1.5b_baseline.json
+uv run python scripts/eval.py --model mlx-community/gemma-3-1b-it-4bit --out evals/gemma3_1b_baseline.json
 ```
 
-## Results (v1 — Held-Out Test Set)
+## Results (v1 — Held-Out Test Set, 50 Rows)
 | Model | Variant | JSON Validity | Exact Match | Notes |
 | --- | --- | --- | --- | --- |
-| `Qwen2.5-1.5B-Instruct-4bit` | Zero-shot baseline | TBD | TBD | Milestone 3 |
+| `Qwen2.5-1.5B-Instruct-4bit` | Zero-shot baseline | **92.0%** (46/50) | **22.0%** (11/50) | 35 `wrong_datetime`, 4 `markdown_fence`; `next_weekday` 0/10 (`31.4s`, `1.32 GB`) |
 | `Qwen2.5-1.5B-Instruct-4bit` | LoRA | TBD | TBD | Milestone 5 |
-| `gemma-3-1b-it-4bit` | Zero-shot baseline | TBD | TBD | Milestone 3 |
+| `gemma-3-1b-it-4bit` | Zero-shot baseline | **12.0%** (6/50) | **0.0%** (0/50) | 43 `markdown_fence`, 6 `wrong_datetime`, 1 `bad_iso_format` (`23.7s`, `1.08 GB`) |
 | `gemma-3-1b-it-4bit` | LoRA | TBD | TBD | Milestone 5 |

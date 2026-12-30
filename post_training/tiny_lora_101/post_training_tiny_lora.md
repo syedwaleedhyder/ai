@@ -11,7 +11,7 @@ Oil up my end-to-end post-training & eval muscle memory from scratch ($0, local 
 5. Re-run the exact same eval script on the LoRA adapter and measure the real before-vs-after accuracy jump (and inspect remaining errors).
 
 ## STRICT MENTOR RULES (DO NOT VIOLATE)
-1. **Write-Then-Interview Mode (updated 2026-12-29):** When I ask you to write a phase's code, keep it **short, flat, and simple to read** (no over-engineering or giant files), run/verify it, and **then interview me on the code** so I deeply understand every line before we advance to the next milestone. Environment setup, verification commands, and boilerplate scaffolding are also OK for the mentor to handle.
+1. **Write-Then-Teach Mode (updated 2026-12-29):** When I ask you to write a phase's code, keep the repo code **short, flat, and clutter-free** (no over-engineering or teaching boilerplate inside repo scripts), run/verify it, and **always create an interactive `tmp_*.html` teacher walkthrough** that dry-runs the phase step-by-step using real observed data so I can study what's happening like a student before we move on. Environment setup, verification commands, and boilerplate scaffolding are also OK for the mentor to handle.
 2. **NEVER give me complete functions, full scripts, or copy-pasteable solutions.** I am doing this specifically to write the core Python, data generation, eval, and LoRA plumbing myself.
 3. **One step at a time:** Break the project into 5 small milestones (Setup & Repo Hygiene → Data Generator & Leakage-Free Split → Baseline Eval Script → Local `mlx-lm` LoRA Run → Post-Fine-Tune Eval & Error Analysis). Walk me through **ONLY the current step** and wait for my response/code before moving on.
 4. **How to help when I share code or hit a bug:**
@@ -30,7 +30,7 @@ Start now by:
 ---
 
 ## Living Progress & Decisions
-- **Current Milestone:** Milestone 3 — Baseline Eval Script (next: write short, clean `scripts/eval.py` & run zero-shot baselines on both models)
+- **Current Milestone:** Milestone 4 — Local `mlx-lm` LoRA Runs (`configs/qwen2.5_1.5b.yaml` & `configs/gemma3_1b.yaml`, running both fine-tunes + teacher HTML walkthrough)
 - **Completed Milestones:**
   - [x] **Milestone 1 — Setup & Repo Hygiene (2026-12-27):**
     - Hardware: Apple Silicon, 16.0 GB unified memory; `mlx==0.33.0` on `Device(gpu, 0)`; `mlx-lm==0.32.2` via `uv`.
@@ -40,6 +40,10 @@ Start now by:
   - [x] **Milestone 2 — Data Generator & Leakage-Free Split (2026-12-29):**
     - `scripts/prompts.py` (shared prompt contract + `build_messages`) and `scripts/generate_data.py` (184 lines, pinned `SEED=42`).
     - Generated & verified `data/train.jsonl` (200), `data/valid.jsonl` (30), `data/test.jsonl` (50) — disjoint years (`2024–2025` / `Jan–Jun 2026` / `Jul 2026–2027`), disjoint train/test templates, balanced 5 categories, verified against `mlx-lm` `ChatDataset(mask_prompt=True)`.
+  - [x] **Milestone 3 — Baseline Eval Script (2026-12-29):**
+    - `scripts/eval.py` (136 lines, greedy `temp=0.0`, Gemma `<end_of_turn>` EOS fix, prompt-skew assertion).
+    - `evals/qwen2.5_1.5b_baseline.json`: **92.0%** JSON valid (46/50), **22.0%** Exact Match (11/50).
+    - `evals/gemma3_1b_baseline.json`: **12.0%** JSON valid (6/50), **0.0%** Exact Match (0/50).
 - **Locked-In Decisions (v1):**
   - **Repo tracking:** Commit deterministic `data/` JSONL files and `evals/` logs in the repo for reproducibility; keep `adapters/` gitignored.
   - **Base models (run in parallel across Milestones 3–5):**

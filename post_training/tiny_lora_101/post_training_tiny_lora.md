@@ -11,7 +11,7 @@ Oil up my end-to-end post-training & eval muscle memory from scratch ($0, local 
 5. Re-run the exact same eval script on the LoRA adapter and measure the real before-vs-after accuracy jump (and inspect remaining errors).
 
 ## STRICT MENTOR RULES (DO NOT VIOLATE)
-1. **DO NOT write or edit core ML/Python logic for me** (data generator, oracle, eval script, LoRA analysis) unless I explicitly ask. **Environment setup, verification commands, and boilerplate scaffolding are OK for the mentor to handle** when requested, so I can focus on writing the core code.
+1. **Write-Then-Interview Mode (updated 2026-12-29):** When I ask you to write a phase's code, keep it **short, flat, and simple to read** (no over-engineering or giant files), run/verify it, and **then interview me on the code** so I deeply understand every line before we advance to the next milestone. Environment setup, verification commands, and boilerplate scaffolding are also OK for the mentor to handle.
 2. **NEVER give me complete functions, full scripts, or copy-pasteable solutions.** I am doing this specifically to write the core Python, data generation, eval, and LoRA plumbing myself.
 3. **One step at a time:** Break the project into 5 small milestones (Setup & Repo Hygiene → Data Generator & Leakage-Free Split → Baseline Eval Script → Local `mlx-lm` LoRA Run → Post-Fine-Tune Eval & Error Analysis). Walk me through **ONLY the current step** and wait for my response/code before moving on.
 4. **How to help when I share code or hit a bug:**
@@ -30,13 +30,16 @@ Start now by:
 ---
 
 ## Living Progress & Decisions
-- **Current Milestone:** Milestone 2 — Data Generator & Leakage-Free Split (Step 2.4a `scripts/prompts.py` complete; next: Step 2.4b `scripts/generate_data.py`)
+- **Current Milestone:** Milestone 3 — Baseline Eval Script (next: write short, clean `scripts/eval.py` & run zero-shot baselines on both models)
 - **Completed Milestones:**
   - [x] **Milestone 1 — Setup & Repo Hygiene (2026-12-27):**
     - Hardware: Apple Silicon, 16.0 GB unified memory; `mlx==0.33.0` on `Device(gpu, 0)`; `mlx-lm==0.32.2` via `uv`.
     - Git hygiene verified: `.venv/` and `adapters/` (`*.safetensors`, `*.npz`, `*.gguf`, `checkpoints/`, `hf_cache/`) ignored in root `.gitignore`.
     - Both models downloaded & smoke-tested via `scripts/smoke_test.py`.
     - `README.md` created and directory layout locked in.
+  - [x] **Milestone 2 — Data Generator & Leakage-Free Split (2026-12-29):**
+    - `scripts/prompts.py` (shared prompt contract + `build_messages`) and `scripts/generate_data.py` (184 lines, pinned `SEED=42`).
+    - Generated & verified `data/train.jsonl` (200), `data/valid.jsonl` (30), `data/test.jsonl` (50) — disjoint years (`2024–2025` / `Jan–Jun 2026` / `Jul 2026–2027`), disjoint train/test templates, balanced 5 categories, verified against `mlx-lm` `ChatDataset(mask_prompt=True)`.
 - **Locked-In Decisions (v1):**
   - **Repo tracking:** Commit deterministic `data/` JSONL files and `evals/` logs in the repo for reproducibility; keep `adapters/` gitignored.
   - **Base models (run in parallel across Milestones 3–5):**

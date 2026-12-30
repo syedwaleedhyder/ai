@@ -37,7 +37,11 @@ tiny_lora_101/
 
 ## Quickstart
 ```bash
+# 1. Verify Metal GPU + cached models
 uv run python scripts/smoke_test.py
+
+# 2. Generate deterministic leakage-free dataset (200 train / 30 valid / 50 test)
+uv run python scripts/generate_data.py
 ```
 
 ## Results (v1 — Held-Out Test Set)

@@ -46,7 +46,17 @@ uv run python scripts/generate_data.py
 # 3. Run zero-shot baseline evals on held-out test set (50 rows, greedy temp=0.0)
 uv run python scripts/eval.py --model mlx-community/Qwen2.5-1.5B-Instruct-4bit --out evals/qwen2.5_1.5b_baseline.json
 uv run python scripts/eval.py --model mlx-community/gemma-3-1b-it-4bit --out evals/gemma3_1b_baseline.json
+
+# 4. Run local QLoRA fine-tuning (4 epochs, mask_prompt=true, rank=8, 16 layers)
+uv run mlx_lm lora -c configs/qwen2.5_1.5b.yaml
+uv run mlx_lm lora -c configs/gemma3_1b.yaml
 ```
+
+## Training Runs (Milestone 4 — 200 Iters = 4 Epochs, `mask_prompt: true`)
+| Model | Config | Trainable Params | Adapter Size | `val_loss` (iter 1 → best → iter 200) | Log |
+| --- | --- | --- | --- | --- | --- |
+| `Qwen2.5-1.5B-Instruct-4bit` | `configs/qwen2.5_1.5b.yaml` | `5.276M` (`0.342%`) | `20 MB` (FP32, gitignored) | `1.229 → 0.088` (iter 125) → `0.110` | `evals/qwen2.5_1.5b_train.json` |
+| `gemma-3-1b-it-4bit` | `configs/gemma3_1b.yaml` | `4.014M` (`0.308%`) | `15 MB` (FP32, gitignored) | `1.932 → 0.121` (iter 200) → `0.121` | `evals/gemma3_1b_train.json` |
 
 ## Results (v1 — Held-Out Test Set, 50 Rows)
 | Model | Variant | JSON Validity | Exact Match | Notes |

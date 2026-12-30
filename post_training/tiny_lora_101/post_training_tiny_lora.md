@@ -30,7 +30,7 @@ Start now by:
 ---
 
 ## Living Progress & Decisions
-- **Current Milestone:** Milestone 4 — Local `mlx-lm` LoRA Runs (`configs/qwen2.5_1.5b.yaml` & `configs/gemma3_1b.yaml`, running both fine-tunes + teacher HTML walkthrough)
+- **Current Milestone:** Milestone 5 — Post-Fine-Tune Eval & Error Analysis (next: run `scripts/eval.py --adapter-path` on both trained adapters & inspect remaining errors)
 - **Completed Milestones:**
   - [x] **Milestone 1 — Setup & Repo Hygiene (2026-12-27):**
     - Hardware: Apple Silicon, 16.0 GB unified memory; `mlx==0.33.0` on `Device(gpu, 0)`; `mlx-lm==0.32.2` via `uv`.
@@ -44,6 +44,9 @@ Start now by:
     - `scripts/eval.py` (136 lines, greedy `temp=0.0`, Gemma `<end_of_turn>` EOS fix, prompt-skew assertion).
     - `evals/qwen2.5_1.5b_baseline.json`: **92.0%** JSON valid (46/50), **22.0%** Exact Match (11/50).
     - `evals/gemma3_1b_baseline.json`: **12.0%** JSON valid (6/50), **0.0%** Exact Match (0/50).
+  - [x] **Milestone 4 — Local `mlx-lm` LoRA Runs (2026-12-29):**
+    - `configs/qwen2.5_1.5b.yaml` (`5.276M` trainable = `0.342%`, `20 MB` adapter): `val_loss` **`1.229 → 0.088`** best (iter 125) / `0.110` (iter 200); logged in `evals/qwen2.5_1.5b_train.json`.
+    - `configs/gemma3_1b.yaml` (`4.014M` trainable = `0.308%`, `15 MB` adapter): `val_loss` **`1.932 → 0.121`** best (iter 200); logged in `evals/gemma3_1b_train.json`.
 - **Locked-In Decisions (v1):**
   - **Repo tracking:** Commit deterministic `data/` JSONL files and `evals/` logs in the repo for reproducibility; keep `adapters/` gitignored.
   - **Base models (run in parallel across Milestones 3–5):**
